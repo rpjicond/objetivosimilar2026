@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property Listing",
+      "description": "Real estate property listing details",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "priceRaw": { "type": "number" },
+        "price": { "type": "string" },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "area": { "type": "string" },
+        "type": { "type": "string" },
+        "year": { "type": "number" },
+        "status": { "type": "string" },
+        "images": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "description": { "type": "string" },
+        "features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "location", "priceRaw", "type", "images"]
+    },
+    "MeetingRequest": {
+      "title": "Meeting Request",
+      "description": "User request for a meeting about a property",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "contacted", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "userName", "userEmail", "createdAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee profile for attendance tracking",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role"]
+    },
+    "Attendance": {
+      "title": "Daily Attendance",
+      "description": "Record of employee attendance for a specific day",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["present", "late", "absent", "vacation"] },
+        "checkIn": { "type": "string", "format": "date-time" },
+        "checkOut": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "date", "status"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Construction project showcase",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "year": { "type": "string" },
+        "client": { "type": "string" },
+        "type": { "type": "string" },
+        "images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "location", "images"]
+    }
+  },
+  "firestore": {
+    "properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Collection of all property listings"
+    },
+    "requests/{requestId}": {
+      "schema": "MeetingRequest",
+      "description": "Collection of all user meeting requests"
+    },
+    "employees/{employeeId}": {
+      "schema": "Employee",
+      "description": "Collection of company employees"
+    },
+    "attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Daily attendance records"
+    },
+    "projects/{projectId}": {
+      "schema": "Project",
+      "description": "Construction projects showcase"
+    }
+  }
+}

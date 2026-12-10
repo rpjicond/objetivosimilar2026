@@ -1,0 +1,8 @@
+{
+  "name": "Objetivo Similar - Construções & Engenharia",
+  "description": "Empresa especializada em construção civil, ferro e cofragem, e remodelações em Portugal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
